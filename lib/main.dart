@@ -1,44 +1,15 @@
-// import 'package:flutter/material.dart';
-
-// void main() {
-//   runApp(MaterialApp(
-//     home: HalHallo(),
-//   )); // MaterialApp
-// }
-
-// class HalHallo extends StatelessWidget{
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       body:
-//         new Center(
-//           child: Text("Hallo world "),
-//         ) // Center
-//     ); // Scaffold
-//   }
-// }
-
-
-
-// import 'package:flutter/material.dart';
-
-// void main() {
-//   runApp(MaterialApp(
-//     title: "idrcorner Application",
-//     home: HalamanSatu(),
-//     debugShowCheckedModeBanner: false,
-//   ));
-// }
-
-
 import 'package:auliaa/data.dart';
-
 import 'package:flutter/material.dart';
 import 'dart:async';
 import 'menu.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+import 'package:firebase_core/firebase_core.dart'; // ✅ Tambahkan ini
 
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized(); // ✅ Wajib sebelum async
+  await Firebase.initializeApp(); // ✅ Inisialisasi Firebase
 
-void main() {
   runApp(
     MaterialApp(
       debugShowCheckedModeBanner: false,
@@ -71,7 +42,7 @@ class _SplashScreenState extends State<HalamanSatu> {
     return Scaffold(
       backgroundColor: Colors.white,
       body: Center(
-        child: Image.asset('assets/keranjang.png', width: 300,),
+        child: Image.asset('assets/keranjang.png', width: 300),
       ),
     );
   }
@@ -82,7 +53,6 @@ class HalamanDua extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // List ikon, warna, dan halaman tujuan
     final List<Map<String, dynamic>> items = [
       {
         'icon': Icons.home,
@@ -97,7 +67,7 @@ class HalamanDua extends StatelessWidget {
       {
         'icon': Icons.settings,
         'color': Colors.blue,
-        'page': null, // belum ada halaman
+        'page': const Halamanaul(),
       },
     ];
 
@@ -107,7 +77,6 @@ class HalamanDua extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // Baris pertama Home & Star
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -117,7 +86,6 @@ class HalamanDua extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 40),
-            // Baris kedua Settings di tengah
             _buildIcon(context, items[2]),
           ],
         ),
@@ -161,14 +129,11 @@ class HalamanDua extends StatelessWidget {
   }
 }
 
-
-
-
 class CardSaya extends StatelessWidget {
   final IconData icon;
   final String teks;
   final Color warnaicon;
-  final VoidCallback? onTap; // Tambahkan ini
+  final VoidCallback? onTap;
 
   const CardSaya({
     super.key,
@@ -181,7 +146,7 @@ class CardSaya extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: onTap, // Jalankan onTap ketika Card di klik
+      onTap: onTap,
       child: Card(
         child: Column(
           children: <Widget>[
@@ -193,178 +158,6 @@ class CardSaya extends StatelessWidget {
     );
   }
 }
-
-
-// class HalamanGabung extends StatefulWidget {
-//   const HalamanGabung({super.key});
-
-//   @override
-//   State<HalamanGabung> createState() => _HalamanGabungState();
-// }
-
-// class _HalamanGabungState extends State<HalamanGabung>
-//     with SingleTickerProviderStateMixin {
-//   late TabController controller;
-
-//   @override
-//   void initState() {
-//     super.initState();
-//     controller = TabController(vsync: this, length: 4);
-//   }
-
-//   @override
-//   void dispose() {
-//     controller.dispose();
-//     super.dispose();
-//   }
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       appBar: AppBar(
-//         elevation: 1,
-//         backgroundColor: Colors.white,
-//         leading: Builder(
-//           builder: (context) => IconButton(
-//             icon: const Icon(Icons.menu, color: Colors.black),
-//             onPressed: () {
-//               Scaffold.of(context).openDrawer(); // membuka drawer
-//             },
-//           ),
-//         ),
-//         title: const Text(
-//           'Toko buah & sayur',
-//           style: TextStyle(color: Colors.black),
-//         ),
-//         actions: [
-//           Row(
-//             children: [
-//               const Icon(Icons.search, color: Colors.black),
-//               Stack(
-//                 children: [
-//                   IconButton(
-//                     onPressed: () {
-//                       Navigator.push(
-//                         context,
-//                         MaterialPageRoute(builder: (context) => CardPage()),
-//                       );
-//                     },
-//                     icon: const Icon(Icons.shopping_cart, color: Colors.black),
-//                   ),
-//                   Positioned(
-//                     top: 0,
-//                     right: 3,
-//                     child: Container(
-//                       height: 20,
-//                       width: 20,
-//                       decoration: const BoxDecoration(
-//                         shape: BoxShape.circle,
-//                         color: Colors.red,
-//                       ),
-//                       child: const Center(
-//                         child: Text(
-//                           "2",
-//                           style: TextStyle(
-//                             color: Colors.white,
-//                             fontWeight: FontWeight.w800,
-//                           ),
-//                         ),
-//                       ),
-//                     ),
-//                   )
-//                 ],
-//               )
-//             ],
-//           ),
-//         ],
-//       ),
-
-//       // ===== Tambahkan Drawer di sini =====
-//       drawer: Drawer(
-//         child: ListView(
-//           padding: EdgeInsets.zero,
-//           children: [
-//             const DrawerHeader(
-//               decoration: BoxDecoration(color: Colors.blue),
-//               child: Text(
-//                 'Toko Aulia',
-//                 style: TextStyle(color: Colors.white, fontSize: 24),
-//               ),
-//             ),
-//             ListTile(
-//               leading: const Icon(Icons.home),
-//               title: const Text('Home'),
-//               onTap: () {
-//               Navigator.push(
-//             context,
-//             MaterialPageRoute(builder: (context) => HalamanGabung()),
-//           );
-//               },
-//             ),
-//             ListTile(
-//               leading: const Icon(Icons.search),
-//               title: const Text('Search'),
-//               onTap: () {
-//               Navigator.push(
-//             context,
-//             MaterialPageRoute(builder: (context) => headset.Headset()),
-//           );
-//               },
-//             ),
-//             ListTile(
-//               leading: const Icon(Icons.list),
-//               title: const Text('List'),
-//              onTap: () {
-//               Navigator.push(
-//             context,
-//             MaterialPageRoute(builder: (context) => HalamanGabung()),
-//           );
-//               },
-//             ),
-//                 ListTile(
-//               leading: const Icon(Icons.person),
-//               title: const Text('Person'),
-//                 onTap: () {
-//               Navigator.push(
-//             context,
-//             MaterialPageRoute(builder: (context) => HalamanGabung()),
-//           );
-//               },
-//             ),
-//           ],
-//         ),
-//       ),
-
-//       body: Container(
-//         padding: const EdgeInsets.all(10),
-//         child: TabBarView(
-//           controller: controller,
-//           children: const <Widget>[
-//             komputer.Komputer(),
-//             headset.Headset(),
-//             radio.Radio(),
-//             smartphone.Smartphone(),
-//           ],
-//         ),
-//       ),
-
-//       bottomNavigationBar: Material(
-//         child: TabBar(
-//           controller: controller,
-//           tabs: const <Widget>[
-//             Tab(icon: Icon(Icons.home)),
-//             Tab(icon: Icon(Icons.search)),
-//             Tab(icon: Icon(Icons.list)),
-//             Tab(icon: Icon(Icons.person)),
-//           ],
-//           labelStyle:
-//               const TextStyle(color: Color.fromARGB(255, 0, 0, 0)),
-//         ),
-//       ),
-//     );
-//   }
-// }
-
 
 class HomeContent extends StatelessWidget {
   const HomeContent({super.key});
@@ -378,7 +171,7 @@ class HomeContent extends StatelessWidget {
       Icons.person,
     ];
 
-    return Scaffold( 
+    return Scaffold(
       backgroundColor: Colors.white,
       body: Center(
         child: GridView.count(
@@ -390,7 +183,6 @@ class HomeContent extends StatelessWidget {
           children: icons.map((icon) {
             return InkWell(
               onTap: () {
-                // cek kalau icon star yang di klik
                 if (icon == Icons.star) {
                   Navigator.push(
                     context,
@@ -421,45 +213,98 @@ class HomeContent extends StatelessWidget {
 }
 
 class HalamanEmpat extends StatelessWidget {
-    const HalamanEmpat({super.key});
-  @override 
-  Widget build(BuildContext context)  {
+  const HalamanEmpat({super.key});
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
-    appBar: AppBar(title: Text("MUSIC"),),
-    body: Center(
-      child: IconButton(
-        icon: Icon(Icons.shopping_cart_checkout, size: 50.0, color: Colors.blue,),
+      appBar: AppBar(title: const Text("MUSIC")),
+      body: Center(
+        child: IconButton(
+          icon: const Icon(Icons.shopping_cart_checkout, size: 50.0, color: Colors.blue),
           onPressed: () => Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (context) => HalamanLima())
+            context,
+            MaterialPageRoute(builder: (context) => const HalamanLima()),
+          ),
         ),
       ),
-        ),
     );
   }
 }
 
 class HalamanLima extends StatelessWidget {
-    const HalamanLima({super.key});
-  @override 
-  Widget build(BuildContext context)  {
+  const HalamanLima({super.key});
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
-    appBar: AppBar(title: Text("SPEAKER"),),
-    body: Center(
-      child: IconButton( 
-      icon: Icon(Icons.star_border, size: 50.0, color: Colors.blue,),
-      onPressed: () {
-               Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(builder: (context) => const HalamanEmpat()),
-              );
-      }
-    ),
-    ),
+      appBar: AppBar(title: const Text("SPEAKER")),
+      body: Center(
+        child: IconButton(
+          icon: const Icon(Icons.star_border, size: 50.0, color: Colors.blue),
+          onPressed: () {
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (context) => const HalamanEmpat()),
+            );
+          },
+        ),
+      ),
     );
   }
 }
 
+class Halamanaul extends StatelessWidget {
+  const Halamanaul({super.key});
+
+  Future<void> signInWithGoogle(BuildContext context) async {
+    try {
+      final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
+      if (googleUser == null) return;
+
+      final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
+
+      final credential = GoogleAuthProvider.credential(
+        accessToken: googleAuth.accessToken,
+        idToken: googleAuth.idToken,
+      );
+
+      await FirebaseAuth.instance.signInWithCredential(credential);
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Login Berhasil!")),
+      );
+    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text("Login Gagal: $e")),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text("Google Login | Firebase"),
+        backgroundColor: Colors.pinkAccent,
+      ),
+      body: Center(
+        child: ElevatedButton.icon(
+          onPressed: () => signInWithGoogle(context),
+          icon: const Icon(Icons.login, color: Colors.white),
+          label: const Text(
+            "Login dengan Google",
+            style: TextStyle(color: Colors.white, fontSize: 18),
+          ),
+          style: ElevatedButton.styleFrom(
+            backgroundColor: Colors.red,
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+          ),
+        ),
+      ),
+    );
+  }
+}
 
 class MyApp extends StatefulWidget {
   const MyApp({super.key});
@@ -473,31 +318,59 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Flutter Demo',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),
+      theme: ThemeData(primarySwatch: Colors.blue),
       home: const HomeContent(),
     );
   }
 }
 
-
 class CardPage extends StatefulWidget {
   const CardPage({super.key});
 
-  @override 
+  @override
   State<CardPage> createState() => _CardPageState();
 }
 
 class _CardPageState extends State<CardPage> {
+  final List<Product> allProducts = [
+    ...allData,
+    ...allDataList,
+    ...dresses,
+    ...akses,
+    ...pants,
+    ...allDataMap["Baju"]!,
+    ...allDataMap["Rok"]!,
+    ...allDataMap["Dress"]!,
+  ]..shuffle();
 
-  final data = Product(
-    'jeruk',
-    '2.000',
-    '1 ',
-    'assets/stra.png',
-    'Secara umum sayuran dan buah-buahan merupakan sumber berbagai vitamin.'
-  );
+  int get totalHarga {
+    return makeup.fold(0, (sum, item) {
+      final cleanPrice = item.price
+          .replaceAll('Rp', '')
+          .replaceAll('.', '')
+          .replaceAll(',', '')
+          .trim();
+      final harga = int.tryParse(cleanPrice) ?? 0;
+      final qty = int.tryParse(item.quantity) ?? 1;
+      return sum + (harga * qty);
+    });
+  }
+
+  String formatRupiah(int number) {
+    final str = number.toString();
+    final buffer = StringBuffer();
+    int count = 0;
+
+    for (int i = str.length - 1; i >= 0; i--) {
+      buffer.write(str[i]);
+      count++;
+      if (count % 3 == 0 && i != 0) {
+        buffer.write('.');
+      }
+    }
+
+    return "Rp ${buffer.toString().split('').reversed.join()}";
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -506,12 +379,9 @@ class _CardPageState extends State<CardPage> {
         elevation: 1,
         backgroundColor: Colors.white,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back),
+          icon: const Icon(Icons.arrow_back, color: Colors.black),
           onPressed: () {
-            Navigator.pop(
-              context,
-              MaterialPageRoute(builder: (context) => const HomeContent()),
-            );
+            Navigator.pop(context);
           },
         ),
         title: const Text(
@@ -519,72 +389,70 @@ class _CardPageState extends State<CardPage> {
           style: TextStyle(color: Colors.black),
         ),
         actions: [
-          Row(
-            children: [
-              const Icon(
-                Icons.search,
-                color: Colors.black,
-                ),
-                Stack(
-                  children: [
-                    IconButton(
-                     onPressed: (() {}),
-                     icon: const Icon(
-                      Icons.shopping_cart,
-                      color:Colors.black,
-                     ),
-                    ),
-                    Positioned(
-                      top: 0,
-                      right: 3,
-                      child: Container(
-                        height: 20,
-                        width: 20,
-                        decoration: const BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Colors.red,
-                        ),
-                        child: const Center(
-                          child: Text(
-                            "2",
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                        ),
-                      ),
-                    )
-                  ],
-                )
-            ],
+          IconButton(
+            icon: const Icon(Icons.search, color: Colors.black),
+            onPressed: () {},
           ),
-        ]
+          IconButton(
+            icon: const Icon(Icons.shopping_cart, color: Colors.black),
+            onPressed: () {},
+          ),
+        ],
       ),
-      body: Container(
+      body: ListView.builder(
         padding: const EdgeInsets.all(10),
-        child: GridView.count(
-          crossAxisCount: 1,
-          children: [
-            Card(
-              elevation: 2,
-              shadowColor: Colors.green,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadiusGeometry.circular(20),
+        itemCount: makeup.length,
+        itemBuilder: (context, index) {
+          final item = makeup[index];
+          return Card(
+            elevation: 2,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+            margin: const EdgeInsets.symmetric(vertical: 8),
+            child: ListTile(
+              leading: Image.asset(
+                item.image,
+                width: 60,
+                fit: BoxFit.cover,
               ),
-              child: Column(
-                children: [
-                  Hero(
-                    tag: data.image,
-                    child: SizedBox(
-                    width: 400,
-                    child: Image.asset(data.image),
-                   ),
-                   ),
-                ],
+              title: Text(
+                item.name,
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+              subtitle: Text("${item.price} • Qty: ${item.quantity}"),
+              trailing: IconButton(
+                icon: const Icon(Icons.delete, color: Colors.red),
+                onPressed: () {
+                  setState(() {
+                    makeup.removeAt(index);
+                  });
+                },
               ),
             ),
-            Card(
+          );
+        },
+      ),
+      bottomNavigationBar: Container(
+        padding: const EdgeInsets.all(16),
+        color: Colors.white,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              "Total: ${formatRupiah(totalHarga)}",
+              style: const TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 16,
+              ),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text("Checkout berhasil")),
+                );
+              },
+              child: const Text("Checkout"),
             ),
           ],
         ),
@@ -594,156 +462,37 @@ class _CardPageState extends State<CardPage> {
 }
 
 class NavigationDrawer extends StatelessWidget {
-  const NavigationDrawer({super.key,});
+  const NavigationDrawer({super.key});
 
-   @override
+  @override
   Widget build(BuildContext context) => Drawer(
-    child: SingleChildScrollView(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-
-        ],
-      ),
-    ),
-  );
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              const DrawerHeader(
+                decoration: BoxDecoration(color: Colors.blue),
+                child: Text(
+                  "Menu",
+                  style: TextStyle(color: Colors.white, fontSize: 20),
+                ),
+              ),
+              ListTile(
+                leading: const Icon(Icons.home),
+                title: const Text("Home"),
+                onTap: () {
+                  Navigator.pop(context);
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.shopping_cart),
+                title: const Text("Keranjang"),
+                onTap: () {
+                  Navigator.pop(context);
+                },
+              ),
+            ],
+          ),
+        ),
+      );
 }
-
-// import "package:flutter/material.dart";
-
-// void main() {
-//   runApp(MaterialApp(
-//     home: HalamanSatu(key: Key("halaman_satu")),
-//   ));
-// }
-
-// class HalamanSatu extends StatelessWidget {
-//   const HalamanSatu({super.key});
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       appBar: AppBar(
-//         backgroundColor: Colors.blue,
-//         leading: Icon(Icons.home),
-//         title: Text("Home"),
-//         actions: <Widget>[
-//           Icon(Icons.search),
-//         ],
-//       ),
-//       body: Row(
-//         mainAxisAlignment: MainAxisAlignment.center,
-//         children: <Widget>[
-//           Icon(
-//             Icons.local_pizza,
-//             size: 70.0,
-//             color: Colors.red,
-//           ),
-//           Icon(
-//             Icons.donut_large,
-//             size: 70.0,
-//             color: Colors.pink,
-//           ),
-//           Icon(
-//             Icons.cake,
-//             size: 70.0,
-//             color: Colors.pink,
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-// }
-
-// import 'package:flutter/material.dart';
-
-// void main(){
-//   runApp(MaterialApp(
-//     title: "Card & parsing",
-//     home: HalamanSatu(),
-//   ));
-// }
-
-// class HalamanSatu extends StatefulWidget {
-//   @override
-//   Widget build(BuildContext context){
-//     return Scaffold(
-//       appBar: AppBar(title: text("card& parsing"),),
-//     );
-//   }
-// }
-
-// import 'package:flutter/material.dart';
-
-// void main() {
-//   runApp(MaterialApp(
-//     title: "Card & Parsing",
-//     home: HalSatu(),
-//   ));
-// }
-
-// class HalSatu extends StatelessWidget {
-//   const HalSatu({super.key});
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       appBar: AppBar(
-//         title: Text("Card & Parsing"),
-//       ),
-//       body: Column(
-//         crossAxisAlignment: CrossAxisAlignment.stretch,
-//         children: <Widget>[
-//           CardSaya(
-//             icon: Icons.home,
-//             teks: "Home",
-//             warnaicon: const Color.fromARGB(255, 44, 44, 44),
-//           ),
-//           CardSaya(
-//             icon: Icons.star,
-//             teks: "Favorite",
-//             warnaicon: Colors.pink,
-//           ),
-//           CardSaya(
-//             icon: Icons.settings,
-//             teks: "Settings",
-//             warnaicon: Colors.blue,
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-// }
-
-// class CardSaya extends StatelessWidget {
-//   final IconData icon;
-//   final String teks;
-//   final Color warnaicon;
-
-//   const CardSaya({
-//     super.key,
-//     required this.icon,
-//     required this.teks,
-//     required this.warnaicon,
-//   });
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Card(
-//       child: Column(
-//         children: <Widget>[
-//           Icon(
-//             icon,
-//             size: 50.0,
-//             color: warnaicon,
-//           ),
-//           Text(
-//             teks,
-//             style: TextStyle(fontSize: 20.0),
-//             textAlign: TextAlign.center,
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-// }

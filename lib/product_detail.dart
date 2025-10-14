@@ -172,13 +172,21 @@ class _ProductDetailState extends State<ProductDetail> {
                       borderRadius: BorderRadius.all(
                         Radius.circular(25),
                       ),
-                      color: Color.fromARGB(255, 5, 5, 5),
+                      color: Color.fromARGB(255, 255, 255, 255),
                     ),
-                    child: const Center(
+                    child: ElevatedButton(
+                      onPressed: () {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text('Dipesan Gess'),
+                            backgroundColor: const Color.fromARGB(255, 0, 0, 0),
+                          )
+                        );
+                      },
                       child: Text(
                         "Pesan",
                         style: TextStyle(
-                          color: Colors.white,
+                          color: const Color.fromARGB(255, 0, 0, 0),
                           fontSize: 20,
                           fontWeight: FontWeight.w700,
                         ),

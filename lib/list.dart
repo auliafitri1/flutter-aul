@@ -1,18 +1,18 @@
+// ignore_for_file: unnecessary_new, unused_import
+
+import 'package:auliaa/halakses.dart';
+import 'package:auliaa/haldress.dart';
+import 'package:auliaa/halmake.dart';
+import 'package:auliaa/halpants.dart';
 import 'package:flutter/material.dart';
 import 'package:auliaa/data.dart';
 import 'package:auliaa/item_widget.dart';
+import 'package:http/http.dart' as http;
+import 'dart:async';
+import 'dart:convert';
 
 class List extends StatelessWidget {
   const List({super.key});
-
-  void _goToNextPage(BuildContext context, String title) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => DetailPage(title: title),
-      ),
-    );
-  }
 
   Widget buildHeader(BuildContext context) {
     return Container(
@@ -29,7 +29,12 @@ class List extends StatelessWidget {
         //baju
           Expanded(
             child: GestureDetector(
-              onTap: () => _goToNextPage(context, "Dress"),
+              onTap: () {
+                Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => Dres()),
+                      );
+              },
               child: Container(
                 height: 120,
                 decoration: BoxDecoration(
@@ -60,7 +65,12 @@ class List extends StatelessWidget {
           //celana
           Expanded(
             child: GestureDetector(
-              onTap: () => _goToNextPage(context, "Pants"),
+              onTap: () => {
+                Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => (Pants())),
+                      ),
+              },
               child: Container(
                 height: 120,
                 decoration: BoxDecoration(
@@ -80,6 +90,78 @@ class List extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+
+            Expanded(
+            child: GestureDetector(
+              onTap: () {
+                Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => Aksesoris()),
+                      );
+              },
+              child: Container(
+                height: 120,
+                decoration: BoxDecoration(
+                  color: const Color.fromARGB(255, 240, 240, 240),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    CircleAvatar(
+                      radius: 30,
+                      backgroundImage: AssetImage("assets/ak1.png"),
+                    ),
+                    SizedBox(height: 8),
+                    Text(
+                      'Aksesoris',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 16),
+
+          
+            Expanded(
+            child: GestureDetector(
+              onTap: () {
+                Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => Makeup()),
+                      );
+              },
+              child: Container(
+                height: 120,
+                decoration: BoxDecoration(
+                  color: const Color.fromARGB(255, 240, 240, 240),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    CircleAvatar(
+                      radius: 30,
+                      backgroundImage: AssetImage("assets/m1.png"),
+                    ),
+                    SizedBox(height: 8),
+                    Text(
+                      'makeup',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
                   ],
@@ -109,9 +191,9 @@ class List extends StatelessWidget {
                   crossAxisCount: 2,
                   childAspectRatio: 0.6,
                 ),
-                itemCount: allDataMap.length,
+                itemCount: allProducts.length,
                 itemBuilder: (context, index) {
-                  return ItemWidget(product: allDataMap[index]);
+                  return ItemWidget(product: allProducts[index]);
                 },
               ),
             ),
@@ -122,112 +204,7 @@ class List extends StatelessWidget {
   }
 }
 
-class DetailPage extends StatelessWidget {
-  final String title;
-  const DetailPage({super.key, required this.title});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(title)),
-    );
-  }
-}
 
 
-  // @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       body: Column(
-//         children: [
-//           buildHeader(context), // Header di atas
-//           Expanded(
-//             child: Padding(
-//               padding: const EdgeInsets.all(10),
-//               child: GridView.builder(
-//                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-//                   mainAxisSpacing: 10,
-//                   crossAxisSpacing: 10,
-//                   crossAxisCount: 2,
-//                   childAspectRatio: 0.6,
-//                 ),
-//                 itemCount: DataBlouse.length,
-//                 itemBuilder: (context, index) {
-//                   return ItemWidget(product: DataBlouse[index]);
-//                 },
-//               ),
-//             ),
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-// }
 
-
-      // body: Container(
-      //   child: Column(
-      //     children: [
-      //       GridView.builder(
-      //         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-      //           mainAxisSpacing: 10,
-      //           crossAxisSpacing: 10,
-      //           crossAxisCount: 2,
-      //           childAspectRatio: 0.6,
-      //         ),
-      //         itemBuilder: (context, index) {
-      //           return ItemWidget(product: DataBlouse[index]);
-      //         },
-      //         itemCount: DataBlouse.length,
-      //       ),
-      //       SizedBox(height: 20,),
-      //       GridView.builder(
-      //         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-      //           mainAxisSpacing: 10,
-      //           crossAxisSpacing: 10,
-      //           crossAxisCount: 2,
-      //           childAspectRatio: 0.6,
-      //         ),
-      //         itemBuilder: (context, index) {
-      //           return ItemWidget(product: DataDress[index]);
-      //         },
-      //         itemCount: DataDress.length,
-      //       ),
-      //     ],
-      //   ),
-      // ),
-
-// final List<Product> DataBlouse = [
-
-//   Product(
-//     'Blouse Casual',
-//     '120.000',
-//     'Ukuran: S, M, L',
-//     'assets/blouse_casual.png',
-//     'Blouse casual berbahan katun premium, adem dipakai, cocok untuk kegiatan sehari-hari maupun acara santai. Desain simple namun tetap stylish.',
-//   ),
-//   Product(
-//     'Blouse Ruffle',
-//     '135.000',
-//     'Ukuran: S, M, L',
-//     'assets/blouse_ruffle.png',
-//     'Blouse dengan detail ruffle feminin, cocok untuk acara semi-formal atau casual meeting.',
-//   ),
-// ];
-
-// final List<Product> DataDress = [
-//    Product(
-//     'Dress Floral',
-//     '185.000',
-//     'Ukuran: S, M, L, XL',
-//     'assets/dress_floral.png',
-//     'Dress motif bunga dengan potongan A-line yang feminim, cocok untuk acara formal maupun semi-formal.',
-//   ),
-//   Product(
-//     'Maxi Dress Polos',
-//     '200.000',
-//     'Ukuran: S, M, L',
-//     'assets/maxi_dress.png',
-//     'Maxi dress polos berbahan chiffon lembut, ideal untuk acara pesta atau kondangan.',
-//   ),
-// ];
+  
